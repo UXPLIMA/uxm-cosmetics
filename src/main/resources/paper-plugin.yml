@@ -1,0 +1,81 @@
+name: uxmCosmetics
+version: '${version}'
+main: com.uxplima.cosmetics.bootstrap.CosmeticsPlugin
+loader: com.uxplima.cosmetics.bootstrap.CosmeticsLoader
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'A wardrobe of trails, pets, mounts, hats and mystery boxes, driven by one shared animation task.'
+website: 'https://www.uxplima.com'
+folia-supported: true
+
+dependencies:
+  server:
+    floodgate:
+      load: BEFORE
+      required: false
+    Geyser-Spigot:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    VaultUnlocked:
+      load: BEFORE
+      required: false
+    PlayerPoints:
+      load: BEFORE
+      required: false
+    EcoBits:
+      load: BEFORE
+      required: false
+    Treasury:
+      load: BEFORE
+      required: false
+    mcMMO:
+      load: BEFORE
+      required: false
+
+permissions:
+  uxmcosmetics.language:
+    description: 'Read this plugin in a language of your own.'
+    default: true
+  uxmcosmetics.admin.language:
+    description: Set or clear the language another player reads
+    default: op
+  uxmcosmetics.use:
+    description: Open the wardrobe and wear what you are granted
+    default: true
+  uxmcosmetics.*:
+    description: Every cosmetic, including the ones an operator adds later
+    default: op
+  uxmcosmetics.box.*:
+    description: Every mystery box, including the ones an operator adds later
+    default: op
+
+  uxmcosmetics.admin.*:
+    description: Everything an operator does with this plugin
+    default: op
+  uxmcosmetics.admin.grant:
+    description: Give a player a cosmetic
+    default: op
+  uxmcosmetics.admin.revoke:
+    description: Take a cosmetic off a player
+    default: op
+  uxmcosmetics.admin.station:
+    description: Place and remove the wardrobe stations in the world
+    default: op
+  uxmcosmetics.admin.cleanup:
+    description: Remove the entities a cosmetic left behind
+    default: op
+  uxmcosmetics.admin.doctor:
+    description: Ask how this plugin is
+    default: op
+  uxmcosmetics.admin.version:
+    description: Read the version this server runs
+    default: op
+  uxmcosmetics.admin.reload:
+    description: Read the configuration and the cosmetics again
+    default: op
