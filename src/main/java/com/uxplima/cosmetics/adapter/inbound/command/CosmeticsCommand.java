@@ -32,7 +32,7 @@ import com.uxplima.uxmlib.text.language.LanguageNames;
 import com.uxplima.uxmlib.text.language.LanguageSettings;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = CosmeticsCommand.KEY, fallbackName = "cosmetics", description = "Open your wardrobe")
+@FromConfig(value = CosmeticsCommand.KEY, fallbackName = "cosmetics", description = "Open your cosmetics")
 public final class CosmeticsCommand {
 
     public static final String KEY = "cosmetics";
@@ -76,7 +76,7 @@ public final class CosmeticsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "open", fallbackName = "open", description = "Open one category straight away")
+    @FromConfig(value = "open", fallbackName = "open", description = "Open one category")
     @PlayerOnly
     public void openCategory(Sender sender, @Arg("category") Category category) {
         Player player = player(sender);
@@ -92,7 +92,7 @@ public final class CosmeticsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "equip", fallbackName = "equip", description = "Wear one cosmetic")
+    @FromConfig(value = "equip", fallbackName = "equip", description = "Wear a cosmetic")
     @PlayerOnly
     public void equip(Sender sender, @Arg("cosmetic") @SuggestUsing(CosmeticSuggestions.OWNED) String id) {
         Player player = player(sender);
@@ -105,7 +105,7 @@ public final class CosmeticsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "unequip", fallbackName = "unequip", description = "Take off whatever is worn in one category")
+    @FromConfig(value = "unequip", fallbackName = "unequip", description = "Take off what you wear in one category")
     @PlayerOnly
     public void unequip(Sender sender, @Arg("category") Category category) {
         Player player = player(sender);
@@ -114,7 +114,7 @@ public final class CosmeticsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "unequip-all", fallbackName = "unequip all", description = "Take everything off in one go")
+    @FromConfig(value = "unequip-all", fallbackName = "unequip all", description = "Take off every cosmetic")
     @PlayerOnly
     public void unequipAll(Sender sender) {
         Player player = player(sender);
@@ -131,10 +131,7 @@ public final class CosmeticsCommand {
         return player;
     }
 
-    @FromConfig(
-            value = "lang",
-            fallbackName = "lang",
-            description = "Say what language this player reads, and what else this server has")
+    @FromConfig(value = "lang", fallbackName = "lang", description = "Show your language and the ones you can pick")
     @Permission("uxmcosmetics.language")
     @PlayerOnly
     public void language(Sender sender) {
@@ -146,10 +143,7 @@ public final class CosmeticsCommand {
         messages.send(player, Keys.LANGUAGE_CHOICES, Text.component("languages", availableLanguages(player)));
     }
 
-    @FromConfig(
-            value = "lang-set",
-            fallbackName = "lang set",
-            description = "Read this plugin in one language, whatever the client is set to")
+    @FromConfig(value = "lang-set", fallbackName = "lang set", description = "Choose the language you read")
     @Permission("uxmcosmetics.language")
     @PlayerOnly
     public void setLanguage(Sender sender, @Arg("language") @SuggestUsing(LanguageSuggestions.KEY) String language) {
@@ -175,10 +169,7 @@ public final class CosmeticsCommand {
         messages.send(player, Keys.LANGUAGE_CHANGED, Text.placeholder("language", LanguageNames.of(locale)));
     }
 
-    @FromConfig(
-            value = "lang-reset",
-            fallbackName = "lang reset",
-            description = "Follow the client again, as a player who never chose anything does")
+    @FromConfig(value = "lang-reset", fallbackName = "lang reset", description = "Go back to your game's language")
     @Permission("uxmcosmetics.language")
     @PlayerOnly
     public void resetLanguage(Sender sender) {
@@ -193,7 +184,7 @@ public final class CosmeticsCommand {
     @FromConfig(
             value = "lang-set-player",
             fallbackName = "lang set-player",
-            description = "Set the language another player reads")
+            description = "Set another player's language")
     @Permission("uxmcosmetics.admin.language")
     public void setLanguageOf(
             Sender sender,
@@ -205,7 +196,7 @@ public final class CosmeticsCommand {
     @FromConfig(
             value = "lang-reset-player",
             fallbackName = "lang reset-player",
-            description = "Clear the language another player chose")
+            description = "Clear another player's language choice")
     @Permission("uxmcosmetics.admin.language")
     public void resetLanguageOf(Sender sender, @Arg("player") @SuggestUsing(PlayerNames.KEY) String name) {
         anotherPlayer().reset(sender.bukkit(), name);

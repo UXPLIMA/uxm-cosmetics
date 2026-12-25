@@ -229,7 +229,6 @@ public enum Keys implements MessageKey {
             "menu.wardrobe.banner.owned.value", "<value><owned_banner><subtext> of <value><total_banner>"),
     MENU_WARDROBE_BANNER_ACTION("menu.wardrobe.banner.action", "<cta>Click<subtext> to open it"),
     MENU_WARDROBE_UNEQUIP_ALL("menu.wardrobe.unequip-all", "<bad>Take everything off"),
-    MENU_WARDROBE_BOXES("menu.wardrobe.boxes", "<h:'Mystery boxes':event>"),
     MENU_CATEGORY_TITLE("menu.category.title", "<accent><category>"),
     MENU_CATEGORY_COSMETIC_WORN_TITLE("menu.category.cosmetic.worn.title", "<name>"),
     MENU_CATEGORY_COSMETIC_WORN_CRUMB("menu.category.cosmetic.worn.crumb", "<category>"),
@@ -380,7 +379,21 @@ public enum Keys implements MessageKey {
     DOCTOR_WELL("admin.doctor.well", "<tag:'COSMETICS'> <body>Everything answered."),
     DOCTOR_UNWELL(
             "admin.doctor.unwell",
-            "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it.");
+            "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it."),
+    DOCTOR_CHECK_STORAGE("admin.doctor.check.storage", "storage"),
+    DOCTOR_CHECK_WINDOWS("admin.doctor.check.windows", "menus"),
+    DOCTOR_CHECK_CONTENT("admin.doctor.check.content", "content"),
+    DOCTOR_CHECK_PLACEHOLDERS("admin.doctor.check.placeholders", "placeholders"),
+    DOCTOR_STORAGE_SILENT(
+            "admin.doctor.storage.silent", "the storage did not answer, so owned and worn cosmetics are not saved"),
+    DOCTOR_WINDOWS_NONE("admin.doctor.windows.none", "no menu file was read, so no menu can open"),
+    DOCTOR_WINDOWS_READ("admin.doctor.windows.read", "<count> read"),
+    DOCTOR_CONTENT_NONE("admin.doctor.content.none", "no cosmetic was read, so the menu is empty"),
+    DOCTOR_CONTENT_READ("admin.doctor.content.read", "<count> read"),
+    DOCTOR_PLACEHOLDERS_PUBLISHED("admin.doctor.placeholders.published", "published"),
+    DOCTOR_PLACEHOLDERS_ABSENT(
+            "admin.doctor.placeholders.absent",
+            "PlaceholderAPI is not on this server, so our placeholders show nothing; the rest works");
 
     public static List<Keys> magicBallAnswers() {
         return List.of(
@@ -397,6 +410,8 @@ public enum Keys implements MessageKey {
     public static List<Keys> fortunes() {
         return List.of(FORTUNE_1, FORTUNE_2, FORTUNE_3, FORTUNE_4, FORTUNE_5);
     }
+
+    public static final String DOCTOR_CHECKS = "admin.doctor.check";
 
     private final String path;
     private final String defaultTemplate;
