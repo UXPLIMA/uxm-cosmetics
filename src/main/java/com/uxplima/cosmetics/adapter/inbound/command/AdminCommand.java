@@ -31,13 +31,14 @@ import com.uxplima.uxmlib.command.annotation.annotations.FromConfig;
 import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.health.HealthCheck;
+import com.uxplima.uxmlib.health.HealthLines;
 import com.uxplima.uxmlib.health.HealthReport;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.message.Messages;
 import org.jspecify.annotations.Nullable;
 
-@FromConfig(value = AdminCommand.KEY, fallbackName = "uxmcosmetics", description = "Administer the plugin")
+@FromConfig(value = AdminCommand.KEY, fallbackName = "uxmcosmetics", description = "Manage the cosmetics")
 public final class AdminCommand {
 
     public static final String KEY = "uxmcosmetics";
@@ -125,7 +126,7 @@ public final class AdminCommand {
                 sender.bukkit(), () -> replies.reportGrant(sender.bukkit(), name, grant.run(owner, cosmetic))));
     }
 
-    @FromConfig(value = "revoke", fallbackName = "revoke", description = "Take a cosmetic away again")
+    @FromConfig(value = "revoke", fallbackName = "revoke", description = "Take a cosmetic from a player")
     @Permission("uxmcosmetics.admin.revoke")
     public void revoke(
             Sender sender,
@@ -141,7 +142,7 @@ public final class AdminCommand {
                 sender.bukkit(), () -> replies.reportRevoke(sender.bukkit(), name, revoke.run(owner, cosmetic))));
     }
 
-    @FromConfig(value = "reload", fallbackName = "reload", description = "Read the configuration and the content again")
+    @FromConfig(value = "reload", fallbackName = "reload", description = "Reload the config and content files")
     @Permission("uxmcosmetics.admin.reload")
     public void reload(Sender sender) {
         long startedAt = System.nanoTime();
@@ -155,14 +156,17 @@ public final class AdminCommand {
         messages.send(sender.bukkit(), Keys.RELOADED, Text.placeholder("ms", String.valueOf(millis)));
     }
 
-    @FromConfig(value = "cleanup", fallbackName = "cleanup", description = "Remove a follower that outlived its owner")
+    @FromConfig(
+            value = "cleanup",
+            fallbackName = "cleanup",
+            description = "Remove followers left behind by their owner")
     @Permission("uxmcosmetics.admin.cleanup")
     public void cleanup(Sender sender) {
         sweeper.sweep(removed ->
                 messages.send(sender.bukkit(), Keys.ADMIN_CLEANED, Text.placeholder("count", String.valueOf(removed))));
     }
 
-    @FromConfig(value = "version", fallbackName = "version", description = "Read the version this server runs")
+    @FromConfig(value = "version", fallbackName = "version", description = "Show the plugin version")
     @Permission("uxmcosmetics.admin.version")
     public void version(Sender sender) {
         messages.send(
@@ -172,7 +176,7 @@ public final class AdminCommand {
                 Text.placeholder("count", String.valueOf(catalogues.cosmetics().size())));
     }
 
-    @FromConfig(value = "station-add", fallbackName = "station add", description = "Bind a box station to a block")
+    @FromConfig(value = "station-add", fallbackName = "station add", description = "Make a block a box station")
     @Permission("uxmcosmetics.admin.station")
     public void stationAdd(
             Sender sender,
@@ -197,7 +201,7 @@ public final class AdminCommand {
                 Text.placeholder("z", String.valueOf(station.z())));
     }
 
-    @FromConfig(value = "station-set", fallbackName = "station set", description = "Set one piece of one station")
+    @FromConfig(value = "station-set", fallbackName = "station set", description = "Change one setting of a station")
     @Permission("uxmcosmetics.admin.station")
     public void stationSet(
             Sender sender,
@@ -222,7 +226,7 @@ public final class AdminCommand {
         messages.send(sender.bukkit(), Keys.STATION_UPDATED, Text.placeholder("id", station.id()));
     }
 
-    @FromConfig(value = "station-show", fallbackName = "station show", description = "Print every piece of one station")
+    @FromConfig(value = "station-show", fallbackName = "station show", description = "Show every setting of a station")
     @Permission("uxmcosmetics.admin.station")
     public void stationShow(Sender sender, @Arg("station") @SuggestUsing(StationSuggestions.KEY) String id) {
         StationFiles.Station station = stations.byId(id).orElse(null);
@@ -247,10 +251,7 @@ public final class AdminCommand {
         line(sender, "hologram", String.join(" | ", station.hologram().lines()));
     }
 
-    @FromConfig(
-            value = "station-remove",
-            fallbackName = "station remove",
-            description = "Take a box station away again")
+    @FromConfig(value = "station-remove", fallbackName = "station remove", description = "Remove a box station")
     @Permission("uxmcosmetics.admin.station")
     public void stationRemove(Sender sender, @Arg("station") String id) {
         if (!stations.remove(id)) {
@@ -445,16 +446,13 @@ public final class AdminCommand {
 
     private record StationPlace(String world, int x, int y, int z) {}
 
-    @FromConfig(value = "station", fallbackName = "station", description = "The bare word lists them")
+    @FromConfig(value = "station", fallbackName = "station", description = "List the box stations")
     @Permission("uxmcosmetics.admin.station")
     public void station(Sender sender) {
         stationList(sender);
     }
 
-    @FromConfig(
-            value = "station-list",
-            fallbackName = "station list",
-            description = "Every box station this server has")
+    @FromConfig(value = "station-list", fallbackName = "station list", description = "List the box stations")
     @Permission("uxmcosmetics.admin.station")
     public void stationList(Sender sender) {
         List<StationFiles.Station> all = stations.current();
@@ -497,10 +495,7 @@ public final class AdminCommand {
         return name == null ? target.getUniqueId().toString() : name;
     }
 
-    @FromConfig(
-            value = "doctor",
-            fallbackName = "doctor",
-            description = "Say how this plugin is, in one line per thing that can be wrong")
+    @FromConfig(value = "doctor", fallbackName = "doctor", description = "Check the plugin and list any problem")
     @Permission("uxmcosmetics.admin.doctor")
     public void doctor(Sender sender) {
         messages.send(sender.bukkit(), Keys.DOCTOR_HEADER);
@@ -508,6 +503,7 @@ public final class AdminCommand {
     }
 
     private void say(Sender sender, HealthReport report) {
+        HealthLines lines = new HealthLines(messages, Keys.DOCTOR_CHECKS);
         for (HealthReport.Entry entry : report.entries()) {
             messages.send(
                     sender.bukkit(),
@@ -516,8 +512,8 @@ public final class AdminCommand {
                         case WARN -> Keys.DOCTOR_WARN;
                         case FAIL -> Keys.DOCTOR_FAIL;
                     },
-                    Text.placeholder("check", entry.name()),
-                    Text.placeholder("said", entry.result().message()));
+                    Text.component("check", lines.name(sender.bukkit(), entry)),
+                    Text.component("said", lines.said(sender.bukkit(), entry)));
         }
         messages.send(sender.bukkit(), report.hasFailure() ? Keys.DOCTOR_UNWELL : Keys.DOCTOR_WELL);
     }
